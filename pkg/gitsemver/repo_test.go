@@ -31,13 +31,13 @@ func Test_New_optionalURL(t *testing.T) {
 
 	dir := t.TempDir()
 
-	url := "git@github.com:giantswarm/gitsemver-test.git"
+	url := "https://github.com/giantswarm/gitsemver-test.git"
 
 	// Clone the repo first.
 	{
 		c := Config{
 			Dir: dir,
-			URL: "git@github.com:giantswarm/gitsemver-test.git",
+			URL: "https://github.com/giantswarm/gitsemver-test.git",
 		}
 
 		repo, err := New(c)
@@ -84,7 +84,8 @@ func Test_Repo_EnsureUpToDate_nosuchrepo(t *testing.T) {
 	{
 		c := Config{
 			Dir: dir,
-			URL: "git@github.com:giantswarm/does-not-exist.git",
+			// GitHub answers 401 rather than 404 for a missing repository over HTTPS
+			URL: filepath.Join(t.TempDir(), "does-not-exist"),
 		}
 		repo, err = New(c)
 		if err != nil {
@@ -118,7 +119,7 @@ func Test_Repo_Head(t *testing.T) {
 	{
 		c := Config{
 			Dir: dir,
-			URL: "git@github.com:giantswarm/gitsemver-test.git",
+			URL: "https://github.com/giantswarm/gitsemver-test.git",
 		}
 		repo, err = New(c)
 		if err != nil {
@@ -415,7 +416,7 @@ func Test_Repo_ResolveVersion(t *testing.T) {
 
 	c := Config{
 		Dir: dir,
-		URL: "git@github.com:giantswarm/gitsemver-test.git",
+		URL: "https://github.com/giantswarm/gitsemver-test.git",
 	}
 	repo, err := New(c)
 	if err != nil {
@@ -668,7 +669,7 @@ func Test_Repo_GetFolderContent(t *testing.T) {
 
 	c := Config{
 		Dir: dir,
-		URL: "git@github.com:giantswarm/gitsemver-test.git",
+		URL: "https://github.com/giantswarm/gitsemver-test.git",
 	}
 	repo, err := New(c)
 	if err != nil {
